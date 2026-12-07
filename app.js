@@ -117,8 +117,8 @@ for (let radio of moodRadios) {
 }
 
 let problems = validateCheckIn(
-    inputName.value,
-    track.value,
+    name,
+    selectedTrack,
     hours,
     mood
 
@@ -129,6 +129,20 @@ let problems = validateCheckIn(
      alert(problems.join("\n"));
     return;
  }
+ //save the information using set cookie
+
+setCookie("name", name, 7);
+setCookie("track", selectedTrack, 7);
+setCookie("hours", hours, 7);
+setCookie("mood", mood, 7);
+
+let checkInCount = Number(getCookie("checkInCount")) || 0;
+
+checkInCount++;
+
+setCookie("checkInCount", checkInCount, 7);
+
+
 // Build the summary
     let summary = buildSummary(
         name,
@@ -137,6 +151,19 @@ let problems = validateCheckIn(
         mood
     );
  console.log(summary);
+ 
+ let count = 3;
+
+let countdown = setInterval(function() {
+    console.log(count);
+    count--;
+
+    if (count === 0) {
+        clearInterval(countdown);
+        window.location.href = "dashboard.html";
+    }
+}, 1000);
+
 
 }
 
@@ -154,7 +181,13 @@ if (event.key === "Enter") {
 }
 });
 
-// forget button event listener 
+// forget button event listener and clears cookie
  forgetButton.addEventListener("click", function() {
+   deleteCookie("name");
+   deleteCookie("track");
+   deleteCookie("mood");
+   deleteCookie("checkInCount");
+
+    //alert is to confirm
     alert("Your saved information has been cleared.");
 });
