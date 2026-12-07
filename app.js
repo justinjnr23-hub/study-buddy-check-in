@@ -76,6 +76,22 @@ function getStudyRating(hours) {
 
 
 function getMoodMessage (mood) {
+ switch(mood) {
+    case "motivated":
+        return "keep your positive energy";
 
+        case "okay":
+        return "have a break you can do this";
+
+        case "tired":
+            return "take it slowly one step a time";
+
+            case "stuck":
+             return"check for hints "
+        
+             default:
+                return "keep it up. every steps counts";
+
+ }
 }
 
