@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy Check in </title>
+     <script src="utils.js" defer></script>
+     <script src="app.js" defer></script>
+</head>
+<body>
+ 
+  <label for="student-name">Your name</label>
+  <input type="text" id="student-name">
+
+  <label for="track">Track</label>
+  <select id="track">
+    <option value="">Choose a track</option>
+    <option value="Software Engineering">Software Engineering</option>
+    <option value="Data Science">Data Science</option>
+    <option value="Cybersecurity">Cybersecurity</option>
+  </select>
+
+  <label for="hours">Hours studied today</label>
+  <input type="number" id="hours" class="hours-input">
+
+  <p>How do you feel?</p>
+  <label><input type="radio" name="mood" value="motivated"> Motivated</label>
+  <label><input type="radio" name="mood" value="okay"> Okay</label>
+  <label><input type="radio" name="mood" value="tired"> Tired</label>
+  <label><input type="radio" name="mood" value="stuck"> Stuck</label>
+
+  <button type="button" id="check-in-btn">Check in</button>
+  <button type="button" id="forget-btn">Forget me</button>
+
+</body>
+</html>
