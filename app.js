@@ -12,7 +12,7 @@ let mood ="";
 let problems = validateCheckIn(
     inputName.value,
     track.value,
-    Number(hour.value),
+    hour,
     mood
 
 );
@@ -74,7 +74,7 @@ function getStudyRating(hours) {
     }
 }
 
-
+//switch case statement for mood messages
 function getMoodMessage (mood) {
  switch(mood) {
     case "motivated":
@@ -94,4 +94,27 @@ function getMoodMessage (mood) {
 
  }
 }
+
+function buildSummary(name, track,hours, mood) {
+// declare or add a local scoop variable inside a {}
+ let rating = getStudyRating(hours);
+    let message = getMoodMessage(mood);
+   let progressBar = "";
+
+// add a for loop # per hour up to 8
+for (let i = 0; i < hours && i <8; i++) {
+ progressBar += "#";
+
+
+ 
+}
+//until the progress bar has 8 characters
+for (let i = Math.min(hours, 8); i < 8; i++) {
+        progressBar += "-";
+    }
+
+}
+//
+
+
 
