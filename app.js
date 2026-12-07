@@ -1,30 +1,14 @@
 let inputName = document.getElementById("student-name");
 let track = document.getElementById("track");
-
+let checkInButton = document.getElementById('check-in-btn');
+let forgetButton = document.getElementById('forget-btn');
 let hour = document.querySelector("#hours");
 console.log (typeof hour.value);
-hour = Number(hour.value);
 
-console.log(typeof hour);
+
+console.log(typeof Number(hour.value) );
 
 let moodRadios = document.querySelectorAll('[name="mood"]');
-let mood ="";
-let problems = validateCheckIn(
-    inputName.value,
-    track.value,
-    hour,
-    mood
-
-);
-
-// create a loop to find checked radio 
-for (let radio of moodRadios) {
-    if (radio.checked) {
-        mood = radio.value;
-    }
-}
-
-
 
 
 
@@ -52,11 +36,7 @@ function validateCheckIn(name, track, hours, mood) {
 
     return problems;
 }
- // an alert ()
- if (problems.length > 0) {
-     alert(problems.join("\n"));
-    return;
- }
+ 
 
 // writing getStudyRating using the if elseif statement
 function getStudyRating(hours) {
@@ -112,9 +92,69 @@ for (let i = 0; i < hours && i <8; i++) {
 for (let i = Math.min(hours, 8); i < 8; i++) {
         progressBar += "-";
     }
+ //summarry
+  return `Name: ${name}track: ${track}Hours: ${hours}Rating: ${rating}Mood message: ${message}  Progress: [${progressBar}] ${hours}h`;
+}
+
+function handleCheckIn() {
+ let name = inputName.value;
+let selectedTrack = track.value;
+//an if statement to check whether hours field is empty
+   if (hour.value.trim() === "") {
+        alert("Please enter your study hours.");
+        return;
+    }
+    let hours = Number(hour.value);
+
+    // to get and find selected mood
+ let mood ="";
+
+// create a loop to find checked radio 
+for (let radio of moodRadios) {
+    if (radio.checked) {
+        mood = radio.value;
+    }
+}
+
+let problems = validateCheckIn(
+    inputName.value,
+    track.value,
+    hours,
+    mood
+
+);
+
+// an alert ()
+ if (problems.length > 0) {
+     alert(problems.join("\n"));
+    return;
+ }
+// Build the summary
+    let summary = buildSummary(
+        name,
+        selectedTrack,
+        hours,
+        mood
+    );
+ console.log(summary);
 
 }
-//
+
+// Add check in button 
+checkInButton.addEventListener("click", handleCheckIn);
 
 
 
+//input  add event listener 
+inputName.addEventListener("keydown", function(event) {
+// if statement
+
+if (event.key === "Enter") {
+    handleCheckIn();
+}
+});
+
+// forget button event listener 
+ forgetButton.addEventListener("click", function() {
+    alert("Your saved information has been cleared.");
+});
