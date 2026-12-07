@@ -32,7 +32,7 @@ function getCookie(name) {
 
 //to delete the cookie 
 function deleteCookie(name) {
-    document.cookie =
-        encodeURIComponent(name) +
-        "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
+    document.cookie =encodeURIComponent(name) + "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
 }
+
+ 
