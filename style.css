@@ -1,0 +1,21 @@
+
+/* General styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 30px 20px;
+    line-height: 1.5;
+}
+
+h1 {
+    color: #315b78;
+    text-align: center;
+    margin-bottom: 25px;
+}
