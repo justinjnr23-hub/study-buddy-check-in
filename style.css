@@ -19,3 +19,170 @@ h1 {
     text-align: center;
     margin-bottom: 25px;
 }
+/* Page layout */
+
+.checkin-page,
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* Form fields styling */
+
+.form-label {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.form-name,
+.form-input,
+.hours-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 14px;
+}
+
+.form-name:focus,
+.form-input:focus,
+.hours-input:focus {
+    outline: 2px solid #9bbbd0;
+    border-color: #315b78;
+}
+
+
+/* Mood selection styling */
+
+.mood-para {
+    width: 100%;
+    max-width: 400px;
+    font-weight: 600;
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+.mood-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 400px;
+    margin: 5px 0;
+}
+
+.mood-option input {
+    accent-color: #315b78;
+}
+
+/* add styling Buttons */
+
+.check-in-btn,
+.forget-me-btn {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.check-in-btn {
+    background-color: #315b78;
+}
+
+.check-in-btn:hover {
+    background-color: #24465f;
+}
+
+.forget-me-btn {
+    background-color: #64748b;
+}
+
+.forget-me-btn:hover {
+    background-color: #475569;
+}
+
+
+/* Dashboard tips list/ul lists */
+
+.tips-list {
+    width: 100%;
+    max-width: 500px;
+    background-color: white;
+    padding: 20px 20px 20px 40px;
+    border: 1px solid #e0e6ec;
+    border-radius: 7px;
+}
+
+.tips-list li {
+    margin-bottom: 12px;
+}
+
+.tips-list li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Dashboard logout button */
+
+.log-out-btn {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 16px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #64748b;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.log-out-btn:hover {
+    background-color: #475569;
+}
+
+
+/* Dashboard navigation link */
+
+.page-link {
+    color: #315b78;
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+.page-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .form-name,
+    .form-input,
+    .hours-input,
+    button {
+        width: 100%;
+    }
+}
+
