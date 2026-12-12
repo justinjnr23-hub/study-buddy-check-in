@@ -5,8 +5,8 @@ let forgetButton = document.getElementById('forget-btn');
 let hour = document.querySelector("#hours");
 console.log (typeof hour.value);
 
-
 console.log(typeof Number(hour.value) );
+
 
 let moodRadios = document.querySelectorAll('[name="mood"]');
 
@@ -38,66 +38,8 @@ function validateCheckIn(name, track, hours, mood) {
 }
  
 
-// writing getStudyRating using the if elseif statement
-function getStudyRating(hours) {
-    if (hours === 0) {
-        return "Rest day";
-    }
-    else if (hours <= 2) {
-        return "Warm-up";
-    }
-    else if (hours <= 4) {
-        return "Solid session";
-    }
-    else {
-        return "Beast mode";
-    }
-}
-
-//switch case statement for mood messages
-function getMoodMessage (mood) {
- switch(mood) {
-    case "motivated":
-        return "keep your positive energy";
-
-        case "okay":
-        return "have a break you can do this";
-
-        case "tired":
-            return "take it slowly one step a time";
-
-            case "stuck":
-             return"check for hints "
-        
-             default:
-                return "keep it up. every steps counts";
-
- }
-}
-
-function buildSummary(name, track,hours, mood) {
-// declare or add a local scoop variable inside a {}
- let rating = getStudyRating(hours);
-    let message = getMoodMessage(mood);
-   let progressBar = "";
-
-// add a for loop # per hour up to 8
-for (let i = 0; i < hours && i <8; i++) {
- progressBar += "#";
-
-
- 
-}
-//until the progress bar has 8 characters
-for (let i = Math.min(hours, 8); i < 8; i++) {
-        progressBar += "-";
-    }
- //summarry
-  return `Name: ${name}track: ${track}Hours: ${hours}Rating: ${rating}Mood message: ${message}  Progress: [${progressBar}] ${hours}h`;
-}
-
 function handleCheckIn() {
- let name = inputName.value;
+ let name = inputName.value.trim();
 let selectedTrack = track.value;
 //an if statement to check whether hours field is empty
    if (hour.value.trim() === "") {
@@ -113,9 +55,10 @@ let selectedTrack = track.value;
 for (let radio of moodRadios) {
     if (radio.checked) {
         mood = radio.value;
+        break;
     }
 }
-
+ //to validate all information
 let problems = validateCheckIn(
     name,
     selectedTrack,
@@ -135,10 +78,11 @@ setCookie("name", name, 7);
 setCookie("track", selectedTrack, 7);
 setCookie("hours", hours, 7);
 setCookie("mood", mood, 7);
-
+// check in count
 let checkInCount = Number(getCookie("checkInCount")) || 0;
 
 checkInCount++;
+ 
 
 setCookie("checkInCount", checkInCount, 7);
 
@@ -151,7 +95,7 @@ setCookie("checkInCount", checkInCount, 7);
         mood
     );
  console.log(summary);
- 
+ // countdown and redirect
  let count = 3;
 
 let countdown = setInterval(function() {
@@ -185,6 +129,7 @@ if (event.key === "Enter") {
  forgetButton.addEventListener("click", function() {
    deleteCookie("name");
    deleteCookie("track");
+   deleteCookie("hours");
    deleteCookie("mood");
    deleteCookie("checkInCount");
 
