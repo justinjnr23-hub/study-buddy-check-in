@@ -86,6 +86,14 @@ checkInCount++;
 
 setCookie("checkInCount", checkInCount, 7);
 
+// save information through local storage
+localStorage.setItem("name", name);
+localStorage.setItem("track", selectedTrack);
+localStorage.setItem("hours", hours);
+localStorage.setItem("mood", mood);
+
+localStorage.setItem("checkInCount",checkInCount);
+
 
 // Build the summary
     let summary = buildSummary(
@@ -132,6 +140,12 @@ if (event.key === "Enter") {
    deleteCookie("hours");
    deleteCookie("mood");
    deleteCookie("checkInCount");
+   //local storage 
+   localStorage.removeItem("name");
+  localStorage.removeItem("track");
+  localStorage.removeItem("hours");
+  localStorage.removeItem("mood");
+   localStorage.removeItem("checkInCount");
 
     //alert is to confirm
     alert("Your saved information has been cleared.");
