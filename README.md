@@ -11,9 +11,12 @@ study buddy check in is a website that records study hours, learning track and m
 ```bash
 1. get the code 
 git clone https://github.com/justinjnr23-hub/study-buddy-check-in.git
-
+2. Navigate into the folder
 cd study_Buddy-check-in
 ```
+## Github page
+Github page url
+[https://justinjnr23-hub.github.io/study-buddy-check-in/]
 ## Page redirection 
 I used window.location.replace("index.html") because this replaces current url or page and cant go back using back button
 ## Bug Encountered 
